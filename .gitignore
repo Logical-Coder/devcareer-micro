@@ -1,0 +1,17 @@
+# DevElevate Environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+.pytest_cache/
+*.sqlite3
+media/
+staticfiles/
+.env
+*.log
+node_modules/
