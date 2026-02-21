@@ -1,0 +1,25 @@
+services:
+
+  db:
+    image: postgres:15
+    container_name: devcareer_db
+    environment:
+      POSTGRES_DB: devcareer
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+  redis:
+    image: redis:7
+
+  auth_service:
+    build: ./auth_service
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8000:8000"
+    environment:
+      DB_NAME: devcareer
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_HOST: db
